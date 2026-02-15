@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studena - Soutien scolaire personnalisé en ligne</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+    
+    * { box-sizing: border-box; }
+    body { 
+      font-family: 'Inter', sans-serif; 
+      overflow-x: hidden;
+    }
+
+    /* ============================================
+       🌟 CURSOR PERSONNALISÉ
+    ============================================ */
+    .custom-cursor {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #2563eb;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      transition: all 0.15s ease;
+      transform: translate(-50%, -50%);
+      mix-blend-mode: difference;
+    }
+    .cursor-dot {
+      width: 6px;
+      height: 6px;
+      background: #2563eb;
+      border-radius: 50%;
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      transition: all 0.08s ease;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ============================================
+       ✨ GRADIENT ANIMÉ HERO
+    ============================================ */
+    .animated-gradient-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 25%, #38bdf8 50%, #7c3aed 75%, #2563eb 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ============================================
+       🎭 GLASSMORPHISM HEADER
+    ============================================ */
+    .glass-header {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    /* ============================================
+       🎨 ANIMATIONS FLOTTANTES AVANCÉES
+    ============================================ */
+    @keyframes float-3d {
+      0%, 100% { 
+        transform: translateY(0px) rotateX(0deg) rotateY(0deg); 
+      }
+      25% { 
+        transform: translateY(-15px) rotateX(5deg) rotateY(5deg); 
+      }
+      50% { 
+        transform: translateY(-8px) rotateX(-3deg) rotateY(-3deg); 
+      }
+      75% { 
+        transform: translateY(-12px) rotateX(4deg) rotateY(-4deg); 
+      }
+    }
+    
+    @keyframes float-badge-1 {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) translateX(5px) rotate(2deg); }
+    }
+    
+    @keyframes float-badge-2 {
+      0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) translateX(-5px) rotate(-2deg); }
+    }
+    
+    @keyframes float-badge-3 {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-12px) scale(1.05); }
+    }
+
+    .float-phone {
+      animation: float-3d 6s ease-in-out infinite;
+      transform-style: preserve-3d;
+    }
+    .float-badge-1 { animation: float-badge-1 5s ease-in-out infinite; }
+    .float-badge-2 { animation: float-badge-2 6s ease-in-out infinite; }
+    .float-badge-3 { animation: float-badge-3 4.5s ease-in-out infinite; }
+
+    /* ============================================
+       ⭐ PARTICULES DE FOND
+    ============================================ */
+    .particles-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      animation: particle-float 20s infinite ease-in-out;
+    }
+    @keyframes particle-float {
+      0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+    }
+
+    /* ============================================
+       🎯 REVEAL AVANCÉ
+    ============================================ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+      transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .reveal-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* ============================================
+       🔥 BOUTONS PREMIUM AVEC EFFET GLOW
+    ============================================ */
+    .btn-premium {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+    .btn-premium::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+    .btn-premium:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+    .btn-premium:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(37, 99, 235, 0.4);
+    }
+
+    /* ============================================
+       💎 CARTES AVEC EFFET 3D
+    ============================================ */
+    .card-3d {
+      transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      transform-style: preserve-3d;
+      position: relative;
+    }
+    .card-3d::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.1) 0%, rgba(59, 130, 246, 0) 100%);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      border-radius: inherit;
+    }
+    .card-3d:hover {
+      transform: translateY(-10px) rotateX(5deg);
+      box-shadow: 
+        0 20px 60px rgba(15, 23, 42, 0.15),
+        0 0 0 1px rgba(37, 99, 235, 0.1);
+    }
+    .card-3d:hover::before {
+      opacity: 1;
+    }
+
+    /* ============================================
+       🌊 EFFET VAGUE AU SCROLL
+    ============================================ */
+    @keyframes wave {
+      0% { transform: translateX(0) translateZ(0) scaleY(1); }
+      50% { transform: translateX(-25%) translateZ(0) scaleY(0.55); }
+      100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+    }
+    .wave-divider {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 60px;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,0V46.29c47.79,22.2,103.59,32.17,158,28,70.36-5.37,136.33-33.31,206.8-37.5C438.64,32.43,512.34,53.67,583,72.05c69.27,18,138.3,24.88,209.4,13.08,36.15-6,69.85-17.84,104.45-29.34C989.49,25,1113-14.29,1200,52.47V0Z' opacity='.25'/%3E%3Cpath d='M0,0V15.81C13,36.92,27.64,56.86,47.69,72.05,99.41,111.27,165,111,224.58,91.58c31.15-10.15,60.09-26.07,89.67-39.8,40.92-19,84.73-46,130.83-49.67,36.26-2.85,70.9,9.42,98.6,31.56,31.77,25.39,62.32,62,103.63,73,40.44,10.79,81.35-6.69,119.13-24.28s75.16-39,116.92-43.05c59.73-5.85,113.28,22.88,168.9,38.84,30.2,8.66,59,6.17,87.09-7.5,22.43-10.89,48-26.93,60.65-49.24V0Z' opacity='.5'/%3E%3Cpath d='M0,0V5.63C149.93,59,314.09,71.32,475.83,42.57c43-7.64,84.23-20.12,127.61-26.46,59-8.63,112.48,12.24,165.56,35.4C827.93,77.22,886,95.24,951.2,90c86.53-7,172.46-45.71,248.8-84.81V0Z'/%3E%3C/svg%3E") repeat-x;
+      animation: wave 25s cubic-bezier(0.36, 0.45, 0.63, 0.53) infinite;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ============================================
+       ⚡ COMPTEUR STATS AVEC GLOW
+    ============================================ */
+    .stat-glow {
+      text-shadow: 0 0 20px rgba(37, 99, 235, 0.5);
+      transition: all 0.3s ease;
+    }
+    .stat-glow:hover {
+      text-shadow: 0 0 30px rgba(37, 99, 235, 0.8);
+      transform: scale(1.1);
+    }
+
+    /* ============================================
+       🎪 BADGE AVEC BRILLANCE
+    ============================================ */
+    @keyframes shine {
+      0% { left: -100%; }
+      100% { left: 200%; }
+    }
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+      animation: shine 3s infinite;
+    }
+
+    /* ============================================
+       🎬 PARALLAX SECTIONS
+    ============================================ */
+    .parallax-wrapper {
+      perspective: 1px;
+      height: 100vh;
+      overflow-x: hidden;
+      overflow-y: auto;
+    }
+    .parallax-layer {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      left: 0;
+    }
+
+    /* ============================================
+       🎨 MORPHING SHAPES
+    ============================================ */
+    @keyframes morph {
+      0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+      50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; }
+    }
+    .morphing-blob {
+      animation: morph 8s ease-in-out infinite;
+      transition: all 1s ease-in-out;
+    }
+
+    /* ============================================
+       🌈 GRADIENT TEXT
+    ============================================ */
+    .gradient-text {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 5s ease infinite;
+      background-size: 200% 200%;
+    }
+
+    /* ============================================
+       🎯 SMOOTH SCROLL
+    ============================================ */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* ============================================
+       📱 RESPONSIVENESS AMÉLIORÉ
+    ============================================ */
+    @media (max-width: 768px) {
+      .custom-cursor, .cursor-dot { display: none; }
+      .card-3d:hover { transform: translateY(-5px); }
+    }
+
+    /* ============================================
+       💫 LOADING ANIMATION
+    ============================================ */
+    .page-loader {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #38bdf8 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 99999;
+      transition: opacity 0.5s ease, visibility 0.5s ease;
+    }
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .loader-spinner {
+      width: 60px;
+      height: 60px;
+      border: 4px solid rgba(255,255,255,0.2);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ============================================
+       🎆 HOVER EFFECTS AVANCÉS
+    ============================================ */
+    .hover-lift {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .hover-lift:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+
+    /* ============================================
+       ⚡ SCROLL PROGRESS BAR
+    ============================================ */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #2563eb, #7c3aed, #ec4899);
+      z-index: 9998;
+      transform-origin: left;
+      transition: transform 0.1s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900">
+
+  <!-- 🎬 LOADER -->
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-spinner"></div>
+  </div>
+
+  <!-- ⚡ SCROLL PROGRESS -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- 🖱️ CURSEUR PERSONNALISÉ -->
+  <div class="custom-cursor" id="customCursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- 🎯 HEADER GLASSMORPHISM -->
+  <header id="site-header" class="fixed w-full z-50 glass-header transition-all duration-300">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 py-3 sm:py-4 flex justify-between items-center">
+      <div class="flex items-center space-x-2">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 text-white flex items-center justify-center font-bold text-lg shadow-lg shadow-blue-500/40 hover:shadow-blue-400/60 transition-all duration-300 hover:scale-110">
+          S
+        </div>
+        <div class="flex flex-col leading-tight">
+          <span class="text-lg font-bold text-slate-900 tracking-tight">
+            STUDENA<span class="text-blue-500">.</span>
+          </span>
+        </div>
+      </div>
+      <div class="hidden md:flex space-x-7 text-sm font-medium text-gray-700">
+        <a href="#hero" class="hover:text-blue-600 transition-all duration-300 hover:scale-105 relative group">
+          Accueil
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#features" class="hover:text-blue-600 transition-all duration-300 hover:scale-105 relative group">
+          Fonctionnalités
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#how" class="hover:text-blue-600 transition-all duration-300 hover:scale-105 relative group">
+          Comment ça marche
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#pricing" class="hover:text-blue-600 transition-all duration-300 hover:scale-105 relative group">
+          Tarifs
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+        </a>
+        <a href="#testimonials" class="hover:text-blue-600 transition-all duration-300 hover:scale-105 relative group">
+          Témoignages
+          <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+        </a>
+      </div>
+      <div class="flex items-center space-x-3">
+        <a href="#" class="hidden sm:inline-block border-2 border-blue-600 text-blue-600 px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold hover:bg-blue-50 transition-all duration-300 hover:scale-105 hover:shadow-lg">
+          Donner cours
+        </a>
+        <a href="#" class="btn-premium bg-gradient-to-r from-blue-600 to-purple-600 text-white px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-semibold shadow-lg shadow-blue-500/40">
+          Réserver un cours
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 🌟 HERO AVEC GRADIENT ANIMÉ -->
+  <section id="hero" class="animated-gradient-hero pt-28 pb-20 relative overflow-hidden">
+    <!-- Particules -->
+    <div class="particles-container">
+      <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+      <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+      <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+      <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+      <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+      <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+      <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+      <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+      <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+    </div>
+
+    <!-- Blob morphing -->
+    <div class="absolute -top-20 -right-20 w-96 h-96 bg-purple-400/20 rounded-full morphing-blob blur-3xl"></div>
+    <div class="absolute -bottom-20 -left-20 w-96 h-96 bg-blue-400/20 rounded-full morphing-blob blur-3xl" style="animation-delay: 2s;"></div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center gap-10 relative z-10">
+      <!-- Texte -->
+      <div class="md:w-1/2 reveal">
+        <!-- Badge top avec shine -->
+        <div class="shine-effect inline-flex items-center space-x-2 bg-gradient-to-r from-amber-200 to-yellow-200 border border-amber-300 px-4 py-2 rounded-full text-[11px] text-amber-900 mb-6 shadow-lg font-semibold">
+          <span>🎁</span>
+          <span>Premier cours 100% gratuit • Sans engagement</span>
+        </div>
+
+        <!-- Titre avec gradient text -->
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.7rem] font-bold leading-tight text-white mb-3">
+          Réussite scolaire garantie<br>
+          avec des
+          <span class="gradient-text relative font-black">
+            tuteurs d'exception
+          </span>
+        </h1>
+
+        <p class="text-sm sm:text-base text-blue-50 mb-7 max-w-xl leading-relaxed">
+          Là où les élèves prennent une longueur d'avance. Notre algorithme de matching intelligent connecte votre enfant
+          au tuteur parfait pour des résultats mesurables et garantis [web:1].
+        </p>
+
+        <!-- Boutons premium -->
+        <div class="flex flex-wrap gap-4 mb-6">
+          <button class="btn-premium bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-900 px-7 py-3 rounded-full text-sm font-bold shadow-2xl shadow-amber-400/50 flex items-center gap-2">
+            <span>🎁 Réserver mon cours gratuit</span>
+          </button>
+          <button class="btn-premium border-2 border-white text-white px-7 py-3 rounded-full text-sm font-semibold hover:bg-white/10 backdrop-blur-sm">
+            Découvrir l'app
+          </button>
+        </div>
+
+        <!-- Badge confiance avec avatars -->
+        <div class="flex items-center gap-3 text-xs text-blue-50 bg-white/10 backdrop-blur-md px-4 py-3 rounded-2xl w-fit border border-white/20">
+          <div class="flex -space-x-2">
+            <div class="h-8 w-8 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 border-2 border-white"></div>
+            <div class="h-8 w-8 rounded-full bg-gradient-to-br from-blue-400 to-cyan-400 border-2 border-white"></div>
+            <div class="h-8 w-8 rounded-full flex items-center justify-center text-[11px] bg-gradient-to-br from-blue-600 to-purple-600 text-white border-2 border-white font-bold">
+              +96
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="text-[13px] font-bold text-white">+100 familles satisfaites</span>
+            <span class="text-[11px] text-blue-200">4,9/5 ⭐ basé sur les avis parents [web:1]</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visuel téléphone + badges flottants 3D -->
+      <div class="md:w-1/2 flex justify-center relative mt-6 md:mt-0 reveal">
+        <!-- Halo animé -->
+        <div class="w-72 h-72 bg-purple-400/30 rounded-full blur-3xl opacity-50 absolute top-6 right-4 morphing-blob"></div>
+
+        <!-- Téléphone flottant 3D -->
+        <div class="relative z-10 float-phone">
+          <div class="w-56 sm:w-64 rounded-[2.5rem] border-2 border-white/20 shadow-[0_25px_80px_rgba(0,0,0,0.5)] overflow-hidden bg-white backdrop-blur-xl">
+            <img
+              src="imagehero.png"
+              alt="Application mobile Studena"
+              class="w-full h-auto block"
+            >
+          </div>
+        </div>
+
+        <!-- Badge +2 points avec glow -->
+        <div class="hidden sm:flex items-center gap-2 absolute -left-10 top-6 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/50 px-4 py-3 text-xs float-badge-3 hover-lift">
+          <div class="h-8 w-8 rounded-xl bg-gradient-to-br from-yellow-200 to-amber-300 flex items-center justify-center text-amber-600 text-lg shadow-lg">
+            ⭐
+          </div>
+          <div>
+            <p class="font-bold text-slate-900">+2 points</p>
+            <p class="text-[11px] text-slate-600">de moyenne garantis</p>
+          </div>
+        </div>
+
+        <!-- Badge Matching IA -->
+        <div class="hidden sm:flex items-center gap-2 absolute -left-4 bottom-10 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/50 px-4 py-3 text-xs float-badge-1 hover-lift">
+          <div class="h-8 w-8 rounded-xl bg-gradient-to-br from-amber-200 to-orange-300 flex items-center justify-center text-orange-600 shadow-lg">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900">Matching IA</p>
+            <p class="text-[11px] text-slate-600">Tuteur idéal [web:1]</p>
+          </div>
+        </div>
+
+        <!-- Badge Suivi 7j/7 -->
+        <div class="hidden sm:flex items-center gap-2 absolute -right-6 top-24 bg-white/90 backdrop-blur-xl rounded-2xl shadow-2xl border border-white/50 px-4 py-3 text-xs float-badge-2 hover-lift">
+          <div class="h-8 w-8 rounded-xl bg-gradient-to-br from-blue-200 to-cyan-300 flex items-center justify-center text-blue-600 shadow-lg">
+            <i class="fa-solid fa-chart-column"></i>
+          </div>
+          <div>
+            <p class="font-bold text-slate-900">Suivi 7j/7</p>
+            <p class="text-[11px] text-slate-600">Rapports détaillés [web:1]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Wave divider -->
+    <div class="wave-divider"></div>
+  </section>
+
+  <!-- 📊 CHIFFRES CLÉS AVEC GLOW -->
+  <section id="stats" class="py-16 bg-white border-b relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-b from-blue-50/50 to-transparent"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal relative z-10">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="group cursor-default">
+          <div class="text-4xl font-black gradient-text stat-number stat-glow mb-2" data-target="20">0</div>
+          <div class="text-gray-600 text-sm font-medium">Matières accompagnées [web:4]</div>
+        </div>
+        <div class="group cursor-default">
+          <div class="text-4xl font-black gradient-text stat-number stat-glow mb-2" data-target="30">0</div>
+          <div class="text-gray-600 text-sm font-medium">Tuteurs d'exception [web:1]</div>
+        </div>
+        <div class="group cursor-default">
+          <div class="text-4xl font-black gradient-text stat-number stat-glow mb-2" data-target="100">0</div>
+          <div class="text-gray-600 text-sm font-medium">Familles accompagnées [web:1]</div>
+        </div>
+        <div class="group cursor-default">
+          <div class="text-4xl font-black gradient-text stat-number stat-glow mb-2" data-target="4.9" data-decimal="true">0</div>
+          <div class="text-gray-600 text-sm font-medium">Avis parents [web:1]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ✨ FONCTIONNALITÉS AVEC CARDS 3D -->
+  <section id="features" class="py-20 bg-gradient-to-b from-white to-gray-50 relative overflow-hidden">
+    <div class="absolute top-20 left-10 w-72 h-72 bg-blue-200/20 rounded-full blur-3xl morphing-blob"></div>
+    <div class="absolute bottom-20 right-10 w-72 h-72 bg-purple-200/20 rounded-full blur-3xl morphing-blob" style="animation-delay: 3s;"></div>
+    
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-blue-600 mb-2 font-bold">✨ Fonctionnalités</p>
+        <h2 class="text-4xl font-black mb-4">
+          <span class="gradient-text">Soutien scolaire</span> nouvelle génération
+        </h2>
+        <div class="w-24 h-1.5 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mx-auto mb-4 rounded-full"></div>
+        <p class="text-gray-600 max-w-2xl mx-auto text-base">
+          Technologie de pointe et pédagogie d'excellence pour garantir la réussite de chaque élève [web:2].
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Matching Intelligent -->
+        <div class="card-3d bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-default reveal relative overflow-hidden group">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-blue-400/20 to-purple-400/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mb-5 text-white text-2xl shadow-lg shadow-blue-500/50 group-hover:scale-110 transition-transform duration-300">
+              🤝
+            </div>
+            <h3 class="text-xl font-black mb-3 text-slate-900">Matching Intelligent</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Notre algorithme analyse le profil de l'élève pour le connecter au tuteur idéal selon les affinités pédagogiques et les disponibilités [web:1].
+            </p>
+          </div>
+        </div>
+
+        <!-- Cours personnalisés -->
+        <div class="card-3d bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-default reveal relative overflow-hidden group">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-purple-400/20 to-pink-400/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center mb-5 text-white text-2xl shadow-lg shadow-purple-500/50 group-hover:scale-110 transition-transform duration-300">
+              👤
+            </div>
+            <h3 class="text-xl font-black mb-3 text-slate-900">Cours personnalisés</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Chaque séance de 1h30 est adaptée au rythme et aux besoins spécifiques de l'élève. Méthodologie sur-mesure garantie [web:1].
+            </p>
+          </div>
+        </div>
+
+        <!-- Suivi de progression -->
+        <div class="card-3d bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-default reveal relative overflow-hidden group">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-cyan-400/20 to-blue-400/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl flex items-center justify-center mb-5 text-white text-2xl shadow-lg shadow-cyan-500/50 group-hover:scale-110 transition-transform duration-300">
+              📊
+            </div>
+            <h3 class="text-xl font-black mb-3 text-slate-900">Suivi de progression</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Tableaux de bord détaillés et rapports réguliers partagés avec les parents. Objectifs mesurables et résultats visibles [web:1].
+            </p>
+          </div>
+        </div>
+
+        <!-- Flexibilité totale -->
+        <div class="card-3d bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-default reveal relative overflow-hidden group">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-amber-400/20 to-orange-400/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center mb-5 text-white text-2xl shadow-lg shadow-amber-500/50 group-hover:scale-110 transition-transform duration-300">
+              ⏰
+            </div>
+            <h3 class="text-xl font-black mb-3 text-slate-900">Flexibilité totale</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Réservez, modifiez ou annulez vos créneaux en quelques clics. Horaires adaptés à votre emploi du temps [web:1].
+            </p>
+          </div>
+        </div>
+
+        <!-- Tuteurs d'excellence -->
+        <div class="card-3d bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-default reveal relative overflow-hidden group">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-yellow-400/20 to-amber-400/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-gradient-to-br from-yellow-500 to-amber-600 rounded-2xl flex items-center justify-center mb-5 text-white text-2xl shadow-lg shadow-yellow-500/50 group-hover:scale-110 transition-transform duration-300">
+              🏆
+            </div>
+            <h3 class="text-xl font-black mb-3 text-slate-900">Tuteurs d'excellence</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Professeurs diplômés et expérimentés, rigoureusement sélectionnés et formés aux meilleures pratiques pédagogiques [web:1].
+            </p>
+          </div>
+        </div>
+
+        <!-- Plateforme tout-en-un -->
+        <div class="card-3d bg-white p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all cursor-default reveal relative overflow-hidden group">
+          <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-green-400/20 to-emerald-400/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700"></div>
+          <div class="relative z-10">
+            <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl flex items-center justify-center mb-5 text-white text-2xl shadow-lg shadow-green-500/50 group-hover:scale-110 transition-transform duration-300">
+              💬
+            </div>
+            <h3 class="text-xl font-black mb-3 text-slate-900">Plateforme tout-en-un</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              Messagerie intégrée, calendrier synchronisé et support client disponible 7j/7 [web:1].
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎯 COMMENT ÇA MARCHE -->
+  <section id="how" class="py-20 bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-30">
+      <div class="absolute top-10 left-20 w-2 h-2 bg-blue-400 rounded-full"></div>
+      <div class="absolute top-40 right-32 w-3 h-3 bg-purple-400 rounded-full"></div>
+      <div class="absolute bottom-20 left-40 w-2 h-2 bg-pink-400 rounded-full"></div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-purple-600 mb-2 font-bold">
+          Comment ça marche
+        </p>
+        <h2 class="text-4xl font-black mb-4">
+          <span class="gradient-text">3 étapes</span> vers la réussite
+        </h2>
+        <p class="text-base text-slate-700 max-w-2xl mx-auto leading-relaxed">
+          Un processus simple et efficace pour accompagner votre enfant vers l'excellence [web:2].
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Étape 1 -->
+        <div class="card-3d bg-white rounded-3xl shadow-xl p-9 text-center reveal group">
+          <div class="mx-auto mb-6 relative">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 text-white flex items-center justify-center text-2xl font-black shadow-2xl shadow-blue-400/50 group-hover:scale-110 transition-transform duration-300">
+              1
+            </div>
+            <div class="absolute -top-2 -right-2 w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-sm animate-bounce">
+              ✨
+            </div>
+          </div>
+          <h3 class="text-xl font-black text-slate-900 mb-3">
+            Inscription et profil élève
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Créez votre compte en quelques minutes et renseignez le profil de votre enfant : niveau, matières, objectifs et disponibilités.
+          </p>
+        </div>
+
+        <!-- Étape 2 -->
+        <div class="card-3d bg-white rounded-3xl shadow-xl p-9 text-center reveal group">
+          <div class="mx-auto mb-6 relative">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-white flex items-center justify-center text-2xl font-black shadow-2xl shadow-purple-400/50 group-hover:scale-110 transition-transform duration-300">
+              2
+            </div>
+            <div class="absolute -top-2 -right-2 w-8 h-8 bg-green-400 rounded-full flex items-center justify-center text-sm animate-bounce" style="animation-delay: 0.2s;">
+              🎯
+            </div>
+          </div>
+          <h3 class="text-xl font-black text-slate-900 mb-3">
+            Matching avec le tuteur parfait
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Notre algorithme analyse les besoins et trouve le tuteur idéal. Réservez votre premier cours gratuit pour valider le match [web:1].
+          </p>
+        </div>
+
+        <!-- Étape 3 -->
+        <div class="card-3d bg-white rounded-3xl shadow-xl p-9 text-center reveal group">
+          <div class="mx-auto mb-6 relative">
+            <div class="w-20 h-20 rounded-full bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center text-2xl font-black shadow-2xl shadow-amber-400/50 group-hover:scale-110 transition-transform duration-300">
+              3
+            </div>
+            <div class="absolute -top-2 -right-2 w-8 h-8 bg-blue-400 rounded-full flex items-center justify-center text-sm animate-bounce" style="animation-delay: 0.4s;">
+              🚀
+            </div>
+          </div>
+          <h3 class="text-xl font-black text-slate-900 mb-3">
+            Cours et suivi des progrès
+          </h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Les cours commencent ! Suivez la progression en temps réel via votre dashboard et recevez des rapports détaillés [web:1].
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📱 NOS APPLICATIONS -->
+  <section id="apps" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-100 to-purple-100 rounded-full blur-3xl opacity-50"></div>
+    
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-blue-600 mb-2 font-bold">📱 Nos applications</p>
+        <h2 class="text-4xl font-black mb-4">
+          <span class="gradient-text">Studena</span> partout avec vous
+        </h2>
+        <p class="text-base text-gray-600 max-w-2xl mx-auto">
+          Accédez à votre espace personnel depuis n'importe quel appareil, à tout moment.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Carte Web -->
+        <div class="card-3d bg-white rounded-3xl shadow-2xl overflow-hidden border-2 border-gray-100 reveal group">
+          <div class="bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 px-8 pt-10 pb-8 relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="w-full max-w-md mx-auto h-32 bg-white/95 rounded-3xl shadow-2xl relative z-10 flex items-center justify-center group-hover:scale-105 transition-transform duration-300">
+              <div class="text-4xl font-black gradient-text">STUDENA</div>
+            </div>
+          </div>
+          <div class="px-8 pb-8 pt-6">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-blue-100 text-blue-700 text-[11px] font-bold mb-4">
+              Application Web
+            </span>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">Plateforme Web complète</h3>
+            <p class="text-xs text-slate-500 mb-5">
+              Accès complet depuis votre navigateur • app.studena.fr
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Dashboard parents & élèves complet</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Réservation et gestion des cours</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Suivi de progression en temps réel</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Messagerie avec les tuteurs</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Historique et rapports détaillés</span>
+              </li>
+            </ul>
+            <a href="https://app.studena.fr/" class="btn-premium inline-flex items-center px-6 py-3 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-sm font-bold shadow-xl shadow-blue-400/40">
+              Accéder à l'application →
+            </a>
+          </div>
+        </div>
+
+        <!-- Carte Mobile -->
+        <div class="card-3d bg-white rounded-3xl shadow-2xl overflow-hidden border-2 border-gray-100 reveal group">
+          <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 px-8 pt-10 pb-8 flex items-center justify-center relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/10"></div>
+            <div class="flex items-center gap-5 relative z-10">
+              <div class="w-20 h-36 rounded-3xl bg-white shadow-2xl flex items-center justify-center group-hover:rotate-3 transition-transform duration-300">
+                <div class="text-3xl">📱</div>
+              </div>
+              <div class="w-20 h-36 rounded-3xl bg-white shadow-2xl flex items-center justify-center text-3xl group-hover:-rotate-3 transition-transform duration-300">
+                📊
+              </div>
+            </div>
+          </div>
+          <div class="px-8 pb-8 pt-6">
+            <span class="inline-flex items-center px-4 py-1.5 rounded-full bg-amber-100 text-amber-700 text-[11px] font-bold mb-4">
+              Application mobile
+            </span>
+            <h3 class="text-2xl font-black text-slate-900 mb-2">Studena Mobile</h3>
+            <p class="text-xs text-slate-500 mb-5">
+              iOS & Android • Disponible maintenant
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Notifications push en temps réel</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Rappels automatiques des cours</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Chat instantané avec les tuteurs</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Calendrier synchronisé</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="text-green-500">✓</span>
+                <span>Interface intuitive et fluide</span>
+              </li>
+            </ul>
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://www.apple.com/app-store/" class="inline-flex items-center px-4 py-2 rounded-full border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 transition-all text-xs font-semibold hover:scale-105">
+                🍎 App Store
+              </a>
+              <a href="https://play.google.com/store" class="inline-flex items-center px-4 py-2 rounded-full border-2 border-slate-300 bg-slate-50 hover:bg-slate-100 transition-all text-xs font-semibold hover:scale-105">
+                📱 Google Play
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 📚 MATIÈRES -->
+  <section class="py-20 bg-gradient-to-b from-gray-50 to-white relative overflow-hidden">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center mb-12 reveal">
+        <p class="text-[11px] uppercase tracking-[0.18em] text-blue-600 mb-2 font-bold">📚 Nos matières</p>
+        <h2 class="text-4xl font-black mb-4">
+          <span class="gradient-text">20+ matières</span> enseignées
+        </h2>
+        <div class="w-24 h-1.5 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mx-auto mb-4 rounded-full"></div>
+        <p class="text-gray-600 text-base">
+          Du primaire au post-bac, toutes les matières pour accompagner votre enfant [web:4].
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">📐</div>
+          <p class="font-bold text-sm text-slate-900">Mathématiques</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">📖</div>
+          <p class="font-bold text-sm text-slate-900">Français</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🔬</div>
+          <p class="font-bold text-sm text-slate-900">Physique-Chimie</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🧬</div>
+          <p class="font-bold text-sm text-slate-900">SVT</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🌍</div>
+          <p class="font-bold text-sm text-slate-900">Histoire-Géo</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🇬🇧</div>
+          <p class="font-bold text-sm text-slate-900">Anglais</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🇪🇸</div>
+          <p class="font-bold text-sm text-slate-900">Espagnol</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🇩🇪</div>
+          <p class="font-bold text-sm text-slate-900">Allemand</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">💻</div>
+          <p class="font-bold text-sm text-slate-900">NSI</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">📊</div>
+          <p class="font-bold text-sm text-slate-900">SES</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">🎭</div>
+          <p class="font-bold text-sm text-slate-900">HLP</p>
+        </div>
+        <div class="card-3d bg-white p-5 rounded-2xl shadow-lg text-center hover-lift reveal group">
+          <div class="text-4xl mb-2 group-hover:scale-125 transition-transform duration-300">💼</div>
+          <p class="font-bold text-sm text-slate-900">Éco-Gestion</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💰 TARIFS -->
+  <section id="pricing" class="py-20 bg-gradient-to-br from-blue-50 via-white to-purple-50 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-20">
+      <div class="absolute top-20 left-10 w-64 h-64 bg-blue-300 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-20 right-10 w-64 h-64 bg-purple-300 rounded-full blur-3xl"></div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="text-center mb-16 reveal">
+        <h2 class="text-4xl font-black mb-4">
+          <span class="gradient-text">Tarifs simples</span> et transparents
+        </h2>
+        <div class="w-24 h-1.5 bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 mx-auto mb-4 rounded-full"></div>
+        <p class="text-gray-600 text-base max-w-2xl mx-auto">
+          Séances de 1h30, suivi 7j/7, premier cours offert sur chaque nouvelle matière.
+        </p>
+      </div>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Primaire -->
+        <div class="card-3d bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl reveal group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-blue-400/10 to-cyan-400/10 rounded-full blur-2xl"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-black text-slate-900">Primaire</h3>
+              <span class="text-3xl">🎒</span>
+            </div>
+            <div class="mb-6">
+              <p class="text-5xl font-black gradient-text mb-1">30€</p>
+              <p class="text-gray-500 text-sm font-medium">par séance de 1h30</p>
+            </div>
+            <ul class="text-sm text-gray-700 space-y-3 mb-7">
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Aide aux devoirs & fondamentaux</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Toutes matières principales</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Suivi parents par email</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Sans engagement</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Premier cours gratuit</span>
+              </li>
+            </ul>
+            <button class="btn-premium w-full bg-white border-2 border-blue-600 text-blue-600 py-3 rounded-full font-bold text-sm hover:bg-blue-50">
+              🎁 Essai gratuit
+            </button>
+          </div>
+        </div>
+
+        <!-- Collège - Lycée (Popular) -->
+        <div class="card-3d bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 text-white p-8 rounded-3xl shadow-2xl hover:shadow-3xl reveal relative overflow-hidden transform scale-105 border-4 border-white">
+          <div class="absolute inset-0 bg-black/10"></div>
+          <div class="absolute -top-4 right-4">
+            <div class="bg-yellow-400 text-slate-900 text-xs font-black px-4 py-1.5 rounded-full shadow-lg animate-pulse">
+              ⭐ LE PLUS CHOISI
+            </div>
+          </div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-black">Collège - Lycée</h3>
+              <span class="text-3xl">🎓</span>
+            </div>
+            <div class="mb-6">
+              <p class="text-5xl font-black mb-1">35€</p>
+              <p class="text-blue-100 text-sm font-medium">par séance de 1h30</p>
+            </div>
+            <ul class="text-sm text-blue-50 space-y-3 mb-7">
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-300 mt-0.5">✓</span>
+                <span>Toutes matières (Maths, Français, Sciences…)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-300 mt-0.5">✓</span>
+                <span>Préparation Brevet & Bac</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-300 mt-0.5">✓</span>
+                <span>Suivi 7j/7 & rapports détaillés</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-300 mt-0.5">✓</span>
+                <span>Méthodologie de travail</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-yellow-300 mt-0.5">✓</span>
+                <span>Premier cours gratuit</span>
+              </li>
+            </ul>
+            <button class="btn-premium w-full bg-white text-blue-700 py-3 rounded-full font-black text-sm shadow-xl">
+              🎁 Essai gratuit
+            </button>
+          </div>
+        </div>
+
+        <!-- Post-bac -->
+        <div class="card-3d bg-white p-8 rounded-3xl shadow-xl hover:shadow-2xl reveal group relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-purple-400/10 to-pink-400/10 rounded-full blur-2xl"></div>
+          <div class="relative z-10">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-black text-slate-900">Post-bac</h3>
+              <span class="text-3xl">🚀</span>
+            </div>
+            <div class="mb-6">
+              <p class="text-5xl font-black gradient-text mb-1">40€</p>
+              <p class="text-gray-500 text-sm font-medium">par séance de 1h30</p>
+            </div>
+            <ul class="text-sm text-gray-700 space-y-3 mb-7">
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Matières spécialisées (prépa, licence…)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Préparation concours & partiels</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Tuteurs universitaires</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Planning flexible</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-500 mt-0.5">✓</span>
+                <span>Premier cours gratuit</span>
+              </li>
+            </ul>
+            <button class="btn-premium w-full bg-white border-2 border-purple-600 text-purple-600 py-3 rounded-full font-bold text-sm hover:bg-purple-50">
+              🎁 Essai gratuit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 💬 TÉMOIGNAGES -->
+  <section id="testimonials" class="py-20 bg-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-5">
+      <div class="absolute top-10 left-10 text-9xl text-blue-600">"</div>
+      <div class="absolute bottom-10 right-10 text-9xl text-purple-600">"</div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
+      <h2 class="text-4xl font-black text-center mb-14 reveal">
+        <span class="gradient-text">Ils nous font confiance</span>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card-3d bg-gradient-to-br from-blue-50 to-purple-50 p-8 border-l-4 border-blue-600 italic text-gray-800 shadow-xl rounded-2xl reveal group">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-5xl text-blue-600 opacity-50">"</div>
+            <p class="text-base leading-relaxed pt-2">
+              Merci pour la façon dont vous accompagnez Lyna. Vos retours détaillés sont très rassurants et elle attend les séances avec impatience.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 not-italic mt-6">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-400 to-purple-400 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+              L
+            </div>
+            <div>
+              <p class="font-black text-blue-800">Maman de Lyna</p>
+              <p class="text-sm text-gray-600">CM1</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="card-3d bg-gradient-to-br from-purple-50 to-pink-50 p-8 border-l-4 border-purple-600 italic text-gray-800 shadow-xl rounded-2xl reveal group">
+          <div class="flex items-start gap-4 mb-4">
+            <div class="text-5xl text-purple-600 opacity-50">"</div>
+            <p class="text-base leading-relaxed pt-2">
+              L'accompagnement de pré-rentrée a redonné confiance à Zakaria, on voit déjà la différence dans ses résultats.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 not-italic mt-6">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center text-white font-bold text-lg shadow-lg">
+              Z
+            </div>
+            <div>
+              <p class="font-black text-purple-800">Maman de Zakaria</p>
+              <p class="text-sm text-gray-600">3ème</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🎉 CTA FIN DE PAGE -->
+  <section class="py-20 bg-transparent">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 reveal">
+      <div class="relative overflow-hidden rounded-[3rem] px-8 sm:px-16 py-16 shadow-2xl">
+        <!-- Background animé -->
+        <div class="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 animated-gradient-hero"></div>
+        
+        <!-- Blobs morphing -->
+        <div class="absolute -left-20 top-10 w-64 h-64 rounded-full bg-white/10 morphing-blob blur-2xl"></div>
+        <div class="absolute -right-20 bottom-10 w-80 h-80 rounded-full bg-white/10 morphing-blob blur-2xl" style="animation-delay: 2s;"></div>
+
+        <div class="relative z-10 text-center">
+          <div class="inline-block mb-6">
+            <div class="text-6xl animate-bounce">🎓</div>
+          </div>
+          
+          <h2 class="text-3xl sm:text-4xl md:text-5xl font-black mb-6 text-white leading-tight">
+            Prêt à transformer la scolarité<br>de votre enfant ?
+          </h2>
+          
+          <p class="text-base sm:text-lg text-blue-100 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Rejoignez les centaines de familles qui font confiance à Studena [web:1].<br>
+            Premier cours gratuit et sans engagement.
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-5 mb-10">
+            <button class="btn-premium bg-gradient-to-r from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-900 px-10 py-4 rounded-full text-base font-black shadow-2xl shadow-amber-400/50 flex items-center gap-3 text-lg">
+              <span>🎁</span>
+              <span>Réserver mon cours gratuit</span>
+            </button>
+            <button class="btn-premium bg-white/10 backdrop-blur-md border-2 border-white text-white px-10 py-4 rounded-full text-base font-bold hover:bg-white/20">
+              En savoir plus
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
+            <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-white bg-white/10 backdrop-blur-sm px-4 py-3 rounded-full border border-white/20">
+              <span class="text-yellow-300 text-lg">✔</span>
+              <span class="font-semibold">Premier cours offert</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-white bg-white/10 backdrop-blur-sm px-4 py-3 rounded-full border border-white/20">
+              <span class="text-yellow-300 text-lg">✔</span>
+              <span class="font-semibold">Sans engagement</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-white bg-white/10 backdrop-blur-sm px-4 py-3 rounded-full border border-white/20">
+              <span class="text-yellow-300 text-lg">✔</span>
+              <span class="font-semibold">+2 points garantis</span>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs sm:text-sm text-white bg-white/10 backdrop-blur-sm px-4 py-3 rounded-full border border-white/20">
+              <span class="text-yellow-300 text-lg">✔</span>
+              <span class="font-semibold">Réduction fratrie</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🦶 FOOTER -->
+  <footer class="bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white pt-16 pb-10 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5">
+      <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
+    </div>
+    
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-4 gap-10 relative z-10">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <div class="h-10 w-10 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center font-black text-xl shadow-lg">
+            S
+          </div>
+          <div class="text-2xl font-black">STUDENA<span class="text-blue-400">.</span></div>
+        </div>
+        <p class="text-gray-400 text-sm leading-relaxed">
+          Plateforme de soutien scolaire personnalisé en ligne. Matching intelligent, tuteurs d'exception et suivi transparent [web:1].
+        </p>
+        <div class="flex gap-3 mt-5">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-all hover:scale-110">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+      
+      <div>
+        <h4 class="font-black mb-4 text-base">Services</h4>
+        <ul class="text-gray-400 text-sm space-y-2.5">
+          <li><a href="#" class="hover:text-blue-400 transition-colors">Cours en visioconférence</a></li>
+          <li><a href="#" class="hover:text-blue-400 transition-colors">Aide aux devoirs</a></li>
+          <li><a href="#" class="hover:text-blue-400 transition-colors">Préparation examens</a></li>
+          <li><a href="#" class="hover:text-blue-400 transition-colors">Orientation & méthodologie</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-black mb-4 text-base">Contact</h4>
+        <ul class="text-gray-400 text-sm space-y-2.5">
+          <li class="flex items-center gap-2">
+            <i class="fas fa-envelope text-blue-400"></i>
+            <a href="mailto:contact@studena.fr" class="hover:text-blue-400 transition-colors">contact@studena.fr [web:3]</a>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fas fa-phone text-blue-400"></i>
+            <span>Support 7j/7 de 8h à 22h [web:3]</span>
+          </li>
+          <li class="flex items-center gap-2">
+            <i class="fas fa-map-marker-alt text-blue-400"></i>
+            <span>Paris, France</span>
+          </li>
+        </ul>
+      </div>
+      
+      <div>
+        <h4 class="font-black mb-4 text-base">Newsletter</h4>
+        <p class="text-gray-400 text-xs mb-4">Recevez nos conseils et actualités</p>
+        <div class="flex">
+          <input 
+            type="email" 
+            placeholder="Votre email" 
+            class="p-3 rounded-l-xl w-full text-black text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"
+          >
+          <button class="bg-gradient-to-r from-blue-600 to-purple-600 px-5 rounded-r-xl text-sm font-bold hover:from-blue-700 hover:to-purple-700 transition-all shadow-lg">
+            OK
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <div class="border-t border-gray-800 mt-12 pt-6 text-center relative z-10">
+      <p class="text-gray-500 text-xs">
+        &copy; 2026 Studena. Tous droits réservés. Fait avec ❤️ en France
+      </p>
+    </div>
+  </footer>
+
+  <!-- 🎬 JAVASCRIPT MEGA PREMIUM -->
+  <script>
+    // ============================================
+    // 🎬 LOADER
+    // ============================================
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        document.getElementById('pageLoader').classList.add('hidden');
+      }, 800);
+    });
+
+    // ============================================
+    // ⚡ SCROLL PROGRESS BAR
+    // ============================================
+    window.addEventListener('scroll', () => {
+      const scrollProgress = document.getElementById('scrollProgress');
+      const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolled = (window.scrollY / scrollHeight) * 100;
+      scrollProgress.style.transform = `scaleX(${scrolled / 100})`;
+    });
+
+    // ============================================
+    // 🖱️ CURSEUR PERSONNALISÉ
+    // ============================================
+    const cursor = document.getElementById('customCursor');
+    const cursorDot = document.getElementById('cursorDot');
+
+    document.addEventListener('mousemove', (e) => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('a, button').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1.5)';
+        cursor.style.background = 'rgba(37, 99, 235, 0.2)';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+        cursor.style.background = 'transparent';
+      });
+    });
+
+    // ============================================
+    // ✨ REVEAL AU SCROLL
+    // ============================================
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => {
+      revealObserver.observe(el);
+    });
+
+    // ============================================
+    // 📊 COMPTEUR STATS ANIMÉ
+    // ============================================
+    const statsSection = document.querySelector('#stats');
+    const statNumbers = document.querySelectorAll('.stat-number');
+    let statsAlreadyRun = false;
+
+    function animateStat(el) {
+      const target = parseFloat(el.getAttribute('data-target'));
+      const isDecimal = el.getAttribute('data-decimal') === 'true';
+      const duration = 2000;
+      const start = 0;
+      const startTime = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const easeOutQuad = 1 - Math.pow(1 - progress, 3);
+        const value = start + (target - start) * easeOutQuad;
+
+        if (isDecimal) {
+          el.textContent = value.toFixed(1);
+        } else {
+          el.textContent = Math.floor(value);
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        } else {
+          el.textContent = isDecimal ? target.toFixed(1) : target;
+        }
+      }
+      requestAnimationFrame(update);
+    }
+
+    if (statsSection) {
+      const statsObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !statsAlreadyRun) {
+              statsAlreadyRun = true;
+              statNumbers.forEach(animateStat);
+              statsObserver.unobserve(statsSection);
+            }
+          });
+        },
+        { threshold: 0.4 }
+      );
+      statsObserver.observe(statsSection);
+    }
+
+    // ============================================
+    // 🎨 HEADER GLASSMORPHISM AU SCROLL
+    // ============================================
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('site-header');
+      if (window.scrollY > 50) {
+        header.style.boxShadow = '0 10px 40px rgba(0,0,0,0.1)';
+      } else {
+        header.style.boxShadow = 'none';
+      }
+    });
+
+    // ============================================
+    // 🎯 SMOOTH SCROLL POUR LES ANCRES
+    // ============================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+
+    // ============================================
+    // 🎆 EFFET PARALLAX LÉGER
+    // ============================================
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      const parallaxElements = document.querySelectorAll('.float-phone, .morphing-blob');
+      
+      parallaxElements.forEach((el, index) => {
+        const speed = 0.5 + (index * 0.1);
+        el.style.transform = `translateY(${scrolled * speed * 0.1}px)`;
+      });
+    });
+
+    // ============================================
+    // 🎊 CONFETTIS SUR CLICK CTA (optionnel)
+    // ============================================
+    document.querySelectorAll('.btn-premium').forEach(btn => {
+      btn.addEventListener('click', function(e) {
+        const rect = this.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const ripple = document.createElement('span');
+        ripple.style.cssText = `
+          position: absolute;
+          left: ${x}px;
+          top: ${y}px;
+          width: 0;
+          height: 0;
+          border-radius: 50%;
+          background: rgba(255,255,255,0.6);
+          transform: translate(-50%, -50%);
+          animation: ripple 0.6s ease-out;
+        `;
+        
+        this.appendChild(ripple);
+        setTimeout(() => ripple.remove(), 600);
+      });
+    });
+
+    // Animation ripple CSS
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes ripple {
+        to {
+          width: 200px;
+          height: 200px;
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // ============================================
+    // 🎬 CONSOLE LOG STYLÉ
+    // ============================================
+    console.log(
+      '%c🚀 STUDENA ULTRA PREMIUM VERSION 🚀',
+      'background: linear-gradient(135deg, #2563eb, #7c3aed, #ec4899); color: white; font-size: 20px; font-weight: bold; padding: 15px 30px; border-radius: 10px;'
+    );
+    console.log(
+      '%cDesigned with ❤️ by Perplexity AI',
+      'color: #2563eb; font-size: 14px; font-weight: bold;'
+    );
+  </script>
+
+</body>
+</html>
